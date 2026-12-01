@@ -1,0 +1,27 @@
+{
+  "name": "@veillink/x402",
+  "version": "0.1.0",
+  "description": "Private, policy-bounded x402 (HTTP 402) payment scheme for Starknet AI agents (VeilPolicyVault + STRK20 VeilEscrow + ReceiptRegistry).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test test/x402.test.ts"
+  },
+  "dependencies": {
+    "@veillink/widget": "0.1.0",
+    "starknet": "^10.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT"
+}

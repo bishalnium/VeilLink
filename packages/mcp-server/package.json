@@ -1,0 +1,23 @@
+{
+  "name": "@veillink/mcp-server",
+  "version": "0.1.0",
+  "description": "Installable MCP Server for VeilLink — giving Claude, Cursor, Codex, and Starknet agents STRK20 shielded escrows, VeilPolicyVault spend guardrails, private x402 payments, ERC-8004 validation checks, and audit receipts.",
+  "type": "module",
+  "bin": {
+    "veillink-mcp-server": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@veillink/widget": "0.1.0",
+    "@veillink/x402": "0.1.0",
+    "starknet": "^10.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT"
+}

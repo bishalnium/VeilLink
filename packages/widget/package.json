@@ -1,0 +1,27 @@
+{
+  "name": "@veillink/widget",
+  "version": "0.1.0",
+  "description": "Open-source TypeScript SDK for VeilLink STRK20 shielded payment links, milestone/vesting escrows, AVNU Paymaster gasless claims, and selective-disclosure audit receipts on Starknet.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --experimental-strip-types --test test/sdk.test.ts"
+  },
+  "dependencies": {
+    "starknet": "^10.8.0"
+  },
+  "devDependencies": {
+    "@starknet-io/types-js": "^0.10.3",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT"
+}
