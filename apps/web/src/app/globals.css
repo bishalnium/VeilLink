@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --canvas: #08090a;
+  --surface-1: #0f1012;
+  --surface-2: #15171a;
+  --surface-3: #1c1f24;
+  --hairline: rgba(244, 244, 240, 0.09);
+  --hairline-strong: rgba(244, 244, 240, 0.16);
+  --ink: #f4f4f0;
+  --ink-secondary: #9ca3af;
+  --ink-muted: #6b7280;
+  --accent-btc: #f7931a;
+  --accent-zk: #10b981;
+  --accent-usdc: #38bdf8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Smooth dark custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08090a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 244, 240, 0.16);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(247, 147, 26, 0.55);
+}
+
+.surface-panel {
+  background-color: var(--surface-1);
+  border: 1px solid var(--hairline);
+  transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface-panel-interactive:hover {
+  border-color: rgba(244, 244, 240, 0.2);
+  transform: translateY(-2px);
+}
+
+.surface-well {
+  background-color: var(--surface-2);
+  border: 1px solid var(--hairline);
+}
+
+.mono-hash {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle architectural grid overlay for hero framing (zero blur orbs) */
+.cipher-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 240, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "network": "SEPOLIA",
+  "chainId": "0x534e5f5345504f4c4941",
+  "deployedAt": "2026-12-01T06:06:47.768Z",
+  "deployer": "0x1f23d95fe10bbf84e63fe6c96772df08c7c95b276611c0c43c427ac37296e98",
+  "canonicalEcosystem": {
+    "strk20Pool": "0x0254a6b2997ef52e9f830ce1f543f6b29768295e8d17e2267d672c552cfe0d91",
+    "erc8004Identity": "0x0072eb37b0389e570bf8b158ce7f0e1e3489de85ba43ab3876a0594df7231631",
+    "erc8004Validation": "0x07c8ac08e98d8259e1507a2b4b719f7071104001ed7152d4e9532a6850a62a4f"
+  },
+  "contracts": {
+    "receiptRegistry": {
+      "classHash": "0x63d3f94c73b1b5118cdea278197691ccae0a35d229bd8e0e8c3ce0db7732d06",
+      "declareTxHash": "0x89e58974bc98cd78ee7c45dc545716b53e5794374dbe549cb3c4cd6035556",
+      "address": "0x652fe68e1bd2af159c70c144c94bb615070c87df6717f614b547618c1d1640c",
+      "deployTxHash": "0x249adb33bfcbf0d6f5e485e771a399e398a40703ccfcd47ec8c069573cbfc86"
+    },
+    "veilEscrow": {
+      "classHash": "0x761c51dc28aeddc295740458bc46517624c4b2863bc15309cb6d227959e4e9",
+      "declareTxHash": "0x7be0cb6a703662512ff5b53d3f8319ec2c391b19ae4e0fc3442aa303db9c4cb",
+      "deployTxHash": "0x12b13f988809690a6ec46be983485501c02ab396ddb9c131ff14d5c194bf782",
+      "address": "0x5bd7e95f2f33fb19602aec1766784aa24a06e3024dc2020e1cd8f2db3557f3b"
+    },
+    "veilVesting": {
+      "classHash": "0x760f043513c9860a7d691bd3aa2fa0e70f96ccab6f0ef60f895eb3f87ec2b12",
+      "declareTxHash": "0x423ae31899c707021cd0729bc6f6469248fa0b14df826f536453d2fcaa13aed",
+      "address": "0x2894d2da75db11aa5889173f036c2d4c830273dbfa0389b643d941ede0efa15",
+      "deployTxHash": "0x797f0cf27c4d3a6a1ce130df24ca31641bb4a202d4a8b688186ffb1794cf64e"
+    },
+    "veilPolicyVault": {
+      "classHash": "0x42030dd2d3ed029978b9a157e2270251fc23215dc6e204deb7b6b6755f801e5",
+      "declareTxHash": "0x3c9c9fdaf24a2fc5cf2d67fb066782d531fcedc4a587b4c77efe30a7aeba833",
+      "address": "0x290bda35a5776fb4a344f219f6dbcccd9e6ede3bb8937861ed23ef404a08327",
+      "deployTxHash": "0x6ebfe9a013771e549d98f231eec368476125668bc376ea8e6865816d7459dea"
+    }
+  },
+  "verificationTxHash": "0x2a446e82f6ec34399b7bb59c4e2c290345b185e50175f59670430b9d9be024c"
+}
