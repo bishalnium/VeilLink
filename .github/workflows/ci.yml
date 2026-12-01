@@ -1,0 +1,64 @@
+name: VeilLink CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cairo-contracts:
+    name: Cairo Build & Snforge Tests (36 Tests + 1,280 Fuzz Runs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Scarb 2.22.0
+        uses: software-mansion/setup-scarb@v1
+        with:
+          scarb-version: "2.22.0"
+
+      - name: Install Starknet Foundry 0.65.0 & Universal Sierra Compiler 2.11.0
+        run: |
+          mkdir -p "$HOME/.local/bin" /tmp/snf_dl
+          curl -fsSL "https://github.com/foundry-rs/starknet-foundry/releases/download/v0.65.0/starknet-foundry-v0.65.0-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /tmp/snf_dl
+          curl -fsSL "https://github.com/software-mansion/universal-sierra-compiler/releases/download/v2.11.0/universal-sierra-compiler-v2.11.0-x86_64-unknown-linux-gnu.tar.gz" \
+            | tar -xz -C /tmp/snf_dl
+          install -m 755 /tmp/snf_dl/starknet-foundry-v0.65.0-x86_64-unknown-linux-gnu/bin/* "$HOME/.local/bin/"
+          install -m 755 /tmp/snf_dl/universal-sierra-compiler-v2.11.0-x86_64-unknown-linux-gnu/bin/universal-sierra-compiler "$HOME/.local/bin/"
+          rm -rf /tmp/snf_dl
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/snforge" --version
+          "$HOME/.local/bin/universal-sierra-compiler" --version
+
+      - name: Build Cairo Contracts
+        working-directory: contracts
+        run: scarb build
+
+      - name: Run Snforge Unit, Integration & Fuzz Tests
+        working-directory: contracts
+        run: snforge test --detailed-resources
+
+  typescript-and-web:
+    name: TypeScript Packages (@veillink/widget, x402, mcp-server) & Next.js Web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build & Test Workspace Packages
+        run: |
+          npm run build:packages
+          npm run test:packages
+
+      - name: Build Next.js Web App
+        run: npm run build:web

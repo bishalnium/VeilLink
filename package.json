@@ -1,0 +1,18 @@
+{
+  "name": "veillink-monorepo",
+  "version": "0.2.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:sdk": "npm --workspace=@veillink/widget run build && npm --workspace=@veillink/x402 run build && npm --workspace=@veillink/mcp-server run build",
+    "test:sdk": "npm --workspace=@veillink/widget run test && npm --workspace=@veillink/x402 run test",
+    "build:packages": "npm run build:sdk",
+    "test:packages": "npm run test:sdk",
+    "dev:web": "npm --workspace=veillink-web run dev",
+    "build:web": "npm --workspace=veillink-web run build",
+    "build": "npm run build:sdk && npm run build:web"
+  }
+}

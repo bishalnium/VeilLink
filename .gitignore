@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+apps/web/.next/
+apps/web/out/
+
+# Build outputs
+dist/
+packages/*/dist/
+contracts/target/
+contracts/snfoundry_cache/
+contracts/.snfoundry_cache/
+.snfoundry_cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+apps/web/.env.local
+contracts/.env
+
+# Deployment secrets & keystores
+*.keystore.json
+accounts.json
+.devnet-deployment.json
+.veillink-ledger.json
+apps/web/.devnet-deployment.json
+apps/web/.veillink-ledger.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
