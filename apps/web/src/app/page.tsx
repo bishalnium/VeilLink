@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import {
   ArrowUpRight,
   Play,
@@ -12,7 +12,6 @@ import {
   PauseOctagon,
   RefreshCw,
   Terminal,
-  KeyRound,
   RotateCw,
   Coins,
 } from "lucide-react";
@@ -132,12 +131,6 @@ const MODES: { id: FirewallStageMode; label: string; accent: string; caption: st
   },
 ];
 
-const GROQ_MODELS = [
-  "qwen/qwen3.8-27b",
-  "openai/gpt-oss-120b",
-  "openai/gpt-oss-20b",
-];
-
 export default function AgentConsolePage() {
   const [vaultMode, setVaultMode] = useState<FirewallStageMode>("strkBTC");
   const activeMode = MODES.find((m) => m.id === vaultMode) ?? MODES[0];
@@ -147,12 +140,6 @@ export default function AgentConsolePage() {
   const [vaultBusy, setVaultBusy] = useState(false);
   const [logs, setLogs] = useState<StreamLog[]>([]);
   const [latestReceipt, setLatestReceipt] = useState<Record<string, unknown> | null>(null);
-
-  // Optional live Groq (Qwen/Llama) LLM controls
-  const [showKeyPanel, setShowKeyPanel] = useState(false);
-  const [groqApiKey, setGroqApiKey] = useState("");
-  const [groqModel, setGroqModel] = useState("qwen/qwen3.8-27b");
-  const [customPrompt, setCustomPrompt] = useState("");
 
   const fetchStatus = useCallback(async () => {
     try {
@@ -183,12 +170,7 @@ export default function AgentConsolePage() {
       const res = await fetch("/api/agent/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          scenario,
-          prompt: customPrompt.trim() || undefined,
-          groqApiKey: groqApiKey.trim() || undefined,
-          groqModel,
-        }),
+        body: JSON.stringify({ scenario }),
       });
       if (!res.body) throw new Error("No SSE stream returned from backend");
 
@@ -463,15 +445,6 @@ export default function AgentConsolePage() {
               >
                 Create Shielded Link <ArrowUpRight className="h-4 w-4" />
               </Link>
-
-              <button
-                type="button"
-                onClick={() => setShowKeyPanel((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-[#08090a]/70 px-4 py-3 text-xs font-medium text-neutral-300 hover:border-[#f7931a]/50 hover:text-white cursor-pointer"
-              >
-                <KeyRound className="h-3.5 w-3.5 text-[#f7931a]" aria-hidden="true" />
-                Groq Qwen LLM Settings
-              </button>
             </div>
           </div>
 
@@ -492,62 +465,6 @@ export default function AgentConsolePage() {
           </motion.div>
         </div>
       </section>
-
-      {/* Optional Groq (Qwen) / Custom Prompt Drawer */}
-      <AnimatePresence>
-        {showKeyPanel && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden"
-          >
-            <div className="surface-panel rounded-xl p-5 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="space-y-1.5">
-                <label className="mono-hash text-[11px] text-neutral-400 block">
-                  Groq API Key (Optional — stays in request memory, never stored)
-                </label>
-                <input
-                  type="password"
-                  spellCheck={false}
-                  value={groqApiKey}
-                  onChange={(e) => setGroqApiKey(e.target.value)}
-                  placeholder="gsk_... (or set GROQ_API_KEY in .env.local)"
-                  className="mono-hash w-full rounded-md border border-white/10 bg-[#15171a] px-3 py-2 text-xs text-[#f4f4f0] focus:border-[#f7931a] focus:outline-none"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label className="mono-hash text-[11px] text-neutral-400 block">
-                  Groq Model (Qwen / Llama)
-                </label>
-                <select
-                  value={groqModel}
-                  onChange={(e) => setGroqModel(e.target.value)}
-                  className="mono-hash w-full rounded-md border border-white/10 bg-[#15171a] px-3 py-2 text-xs text-[#f4f4f0] focus:border-[#f7931a] focus:outline-none"
-                >
-                  {GROQ_MODELS.map((m) => (
-                    <option key={m} value={m}>
-                      {m}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="space-y-1.5">
-                <label className="mono-hash text-[11px] text-neutral-400 block">
-                  Custom Agent Instruction (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={customPrompt}
-                  onChange={(e) => setCustomPrompt(e.target.value)}
-                  placeholder="e.g. Audit BTCfi yields, pay x402 feed, hire Cairo auditor"
-                  className="w-full rounded-md border border-white/10 bg-[#15171a] px-3 py-2 text-xs text-[#f4f4f0] focus:border-[#f7931a] focus:outline-none"
-                />
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* FULL-WIDTH 12-COLUMN LIVE AGENT EXECUTION COMMAND CENTER */}
       <ScrollReveal y={28}>

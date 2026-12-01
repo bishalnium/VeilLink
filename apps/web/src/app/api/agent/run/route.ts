@@ -39,9 +39,6 @@ export async function POST(req: NextRequest) {
   const body = (await req.json()) as {
     scenario: ScenarioId;
     prompt?: string;
-    groqApiKey?: string;
-    groqModel?: string;
-    geminiApiKey?: string;
   };
 
   const encoder = new TextEncoder();
@@ -64,16 +61,13 @@ export async function POST(req: NextRequest) {
           detail: `${manifest.network} • Block #${block.block_number} • VeilPolicyVault ${manifest.contracts.veilPolicyVault.slice(0, 12)}…`,
         });
 
-        // Optional Groq (Qwen) / Gemini LLM reasoning step
+        // Internal server-side LLM reasoning step (uses server env vars only)
         const llm = await callAgentLlm({
           systemPrompt:
             "You are an autonomous Starknet treasury agent operating under VeilPolicyVault Cairo guardrails. Be concise (2 sentences max): state your planned Starknet tool action and expected policy/ERC-8004 check.",
           userPrompt:
             body.prompt ||
             `Execute scenario '${body.scenario}' on Starknet with VeilPolicyVault ($50/tx, $100/15m cap), private x402, and canonical ERC-8004 validation.`,
-          groqApiKey: body.groqApiKey,
-          groqModel: body.groqModel,
-          geminiApiKey: body.geminiApiKey,
         });
 
         if (llm) {
@@ -87,7 +81,7 @@ export async function POST(req: NextRequest) {
             provider: "Deterministic Starknet Agent Engine",
             model: "veillink-policy-planner-v2",
             reasoning:
-              "Running live deterministic Starknet verification against deployed Cairo contracts (add GROQ_API_KEY in Settings or Vercel Env Vars to attach Qwen/Llama LLM reasoning).",
+              "Running live deterministic Starknet verification against deployed Cairo contracts.",
           });
         }
 

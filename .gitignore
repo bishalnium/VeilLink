@@ -36,3 +36,7 @@ apps/web/.veillink-ledger.json
 Thumbs.db
 *.log
 npm-debug.log*
+
+# Video studio raw intermediates
+apps/video/public/clips_raw/
+apps/video/public/vo/*.raw.mp3
